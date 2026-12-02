@@ -15,6 +15,14 @@ Kora é um quadro Kanban colaborativo, com uma interface editorial, cores terros
 - Motion para animações
 - dnd-kit para drag and drop
 
+## Modelo e custo do experimento
+
+- **Modelo testado:** Amazon Ergo (`amazon/ergo-1.0`), via OpenRouter, variante `high`.
+- **Custo registrado até a publicação:** **US$ 4,76795** (aproximadamente **US$ 4,77**), somando a sessão principal e o subagente que construiu a landing page.
+- **Tokens registrados:** 1.769.580 de entrada, 85.497 de saída, 127.416 de raciocínio e 23.654.208 de leitura de cache.
+
+Os valores foram extraídos do registro local do OpenCode no momento da publicação e podem variar conforme a continuidade da sessão.
+
 ## Como rodar
 
 ```bash
@@ -64,3 +72,19 @@ src/types.ts             Tipos compartilhados
 - `KORA_REALTIME_SECRET` — segredo do canal interno de publicação
 
 Em produção, defina `KORA_REALTIME_SECRET` com um valor privado e mantenha a porta de WebSocket acessível para os clientes.
+
+## Prompt original
+
+Prompt enviado ao modelo no início do projeto, preservado sem correções:
+
+```text
+aqui inicie um projeto next js com bun como runtime e usando apenas apis do bun, usando também react hookform, tailwind, zod e base ui. estrutura enxuta.  O projeto é um quadro kanban estilo trello, e n´vel de personalização estilo trello também, porem com uma UI muito moderna, responsiva, com animações usando motion, transição de telas, web socket em tempo real, etc..quero que você seja um especialista em UI e em design centrado no usuário. Utilize cores modernas, nada muito vivo, gosto de cores meio apagadas, laranja, verde e café, veja como escolher cores de base, nada branco e nada preto. quero colorido, uns 5 ou 6 variações de cores após primária e secundária.
+
+vou rodar com sqlite do bun. Etnão faça tudo funcionar perfeitamente.
+
+um usuário cria uma conta, e já é feito o login no mesmo momento também, com uma boa XP. Mas também a página de login precisa ser feita pra quem já tem conta.
+
+faça uma lading page, depois com tudo que tem nosso projeto, pode brilhar aqui, algo totalmente desruptivo, moderno, conceito. Escolha uma branding, logo, nome.
+
+Cada usuário pode ter apenas um quadro, mas pode ser colaborativo, ele pode compartilhar o link do quadro adicionarndo outras pessoas que já tem conta, por e-mail, pra ser mebmbro do seu quadro. Veja a melhor forma de fazer isso. Deixe o dev server rodando na porta 3100 pra ir vendo o progresso
+```
