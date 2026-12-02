@@ -55,7 +55,7 @@ export async function PATCH(request: Request, context: Context) {
       parsed.data.title,
       parsed.data.description,
       parsed.data.color,
-      parsed.data.assigneeId ?? null,
+      parsed.data.assigneeId || null,
       now(),
       cardId,
     );

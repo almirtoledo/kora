@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { InviteAccept } from "./invite-accept";
 import { Brand } from "@/components/brand";
 import { getCurrentUser } from "@/lib/auth";
@@ -10,6 +11,8 @@ import { db } from "@/lib/db";
 export const metadata: Metadata = {
   title: "Convite para um quadro",
 };
+
+export const instant = false;
 
 type InviteRow = {
   id: string;
@@ -25,6 +28,7 @@ export default async function InvitePage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
+  await connection();
   const user = await getCurrentUser();
 
   if (!user) {

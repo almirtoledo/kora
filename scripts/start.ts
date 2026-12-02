@@ -22,4 +22,5 @@ function stop() {
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);
 
-await Promise.all(children.map((child) => child.exited));
+await Promise.race(children.map((child) => child.exited));
+stop();

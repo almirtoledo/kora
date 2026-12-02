@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Entre no seu quadro Kora e continue de onde parou.",
 };
 
+export const instant = false;
+
 export default async function LoginPage({
   searchParams,
 }: {

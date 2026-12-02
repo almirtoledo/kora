@@ -275,7 +275,9 @@ export function BoardClient({
           (column) => column.id === activeId,
         );
         const newIndex = current.columns.findIndex(
-          (column) => column.id === overId,
+          (column) =>
+            column.id === overId ||
+            column.cards.some((card) => card.id === overId),
         );
 
         if (oldIndex < 0 || newIndex < 0 || oldIndex === newIndex) {
@@ -607,6 +609,7 @@ export function BoardClient({
           </div>
 
           <DndContext
+            id="kora-board-dnd"
             sensors={sensors}
             collisionDetection={closestCorners}
             measuring={{

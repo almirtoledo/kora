@@ -118,6 +118,17 @@ const server = Bun.serve<SocketData>({
       return new Response("Kora realtime", { status: 200 });
     }
 
+    const origin = request.headers.get("origin");
+    if (origin) {
+      try {
+        if (new URL(origin).hostname !== url.hostname) {
+          return new Response("Origem não permitida", { status: 403 });
+        }
+      } catch {
+        return new Response("Origem inválida", { status: 403 });
+      }
+    }
+
     const boardId = url.searchParams.get("boardId");
     const token = parseCookies(request.headers.get("cookie")).get(
       "kora_session",

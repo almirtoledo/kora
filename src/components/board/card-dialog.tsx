@@ -4,7 +4,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, Trash2, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Avatar } from "@/components/brand";
 import { colorNames } from "@/lib/client";
 import { cardSchema, type CardInput } from "@/lib/schemas";
@@ -30,8 +30,8 @@ export function CardDialog({
     register,
     handleSubmit,
     reset,
-    watch,
     setValue,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<CardInput>({
     resolver: zodResolver(cardSchema),
@@ -51,11 +51,10 @@ export function CardDialog({
         color: card.color as CardInput["color"],
         assigneeId: card.assigneeId,
       });
-      setConfirmDelete(false);
     }
   }, [card, reset]);
 
-  const selectedColor = watch("color");
+  const selectedColor = useWatch({ control, name: "color" });
   const creator = members.find((member) => member.id === card?.createdBy);
 
   async function submit(values: CardInput) {
@@ -63,11 +62,16 @@ export function CardDialog({
     await onSave(card.id, values);
   }
 
+  function closeDialog() {
+    setConfirmDelete(false);
+    onClose();
+  }
+
   return (
     <Dialog.Root
       open={Boolean(card)}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open) closeDialog();
       }}
     >
       <Dialog.Portal>

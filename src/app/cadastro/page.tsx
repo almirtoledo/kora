@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Crie sua conta e comece a mover suas ideias no Kora.",
 };
 
+export const instant = false;
+
 export default async function SignupPage({
   searchParams,
 }: {

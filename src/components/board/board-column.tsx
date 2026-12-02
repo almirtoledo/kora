@@ -6,6 +6,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "@base-ui/react/menu";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -52,6 +53,7 @@ export function BoardColumn({
   const [editingTitle, setEditingTitle] = useState(false);
   const [columnTitle, setColumnTitle] = useState(column.title);
   const [saving, setSaving] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const toast = useToast();
 
@@ -117,8 +119,9 @@ export function BoardColumn({
   }
 
   return (
-    <section
-      ref={setNodeRef}
+    <>
+      <section
+        ref={setNodeRef}
       style={{
         transform: CSS.Transform.toString(transform),
         transition,
@@ -203,7 +206,7 @@ export function BoardColumn({
                 </div>
                 <Menu.Separator className="my-1 h-px bg-line" />
                 <Menu.Item
-                  onClick={() => onDeleteColumn(column.id)}
+                  onClick={() => setConfirmDelete(true)}
                   className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-clay-deep outline-none data-highlighted:bg-clay/10"
                 >
                   <Trash2 className="size-4" /> Excluir coluna
@@ -293,6 +296,40 @@ export function BoardColumn({
         )}
       </div>
     </section>
+
+      <Dialog.Root open={confirmDelete} onOpenChange={setConfirmDelete}>
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-[100] bg-ink/45 backdrop-blur-sm transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0" />
+          <Dialog.Popup className="fixed top-1/2 left-1/2 z-[101] w-[min(26rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-[1.75rem] border border-line bg-canvas p-6 card-shadow outline-none transition data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0">
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-clay/12 text-clay-deep">
+              <Trash2 className="size-5" />
+            </div>
+            <Dialog.Title className="font-display mt-4 text-2xl font-medium tracking-[-0.04em]">
+              Excluir “{column.title}”?
+            </Dialog.Title>
+            <Dialog.Description className="mt-2 text-sm leading-relaxed text-muted">
+              {column.cards.length > 0
+                ? `Os ${column.cards.length} cartões desta coluna também serão removidos. Essa ação não pode ser desfeita.`
+                : "A coluna será removida deste quadro."}
+            </Dialog.Description>
+            <div className="mt-6 flex gap-3">
+              <Dialog.Close className="h-11 flex-1 rounded-2xl border border-line bg-paper text-sm font-bold text-ink-soft hover:bg-paper-deep focus-ring">
+                Cancelar
+              </Dialog.Close>
+              <button
+                onClick={async () => {
+                  await onDeleteColumn(column.id);
+                  setConfirmDelete(false);
+                }}
+                className="h-11 flex-1 rounded-2xl bg-clay-deep text-sm font-bold text-cream hover:bg-clay focus-ring"
+              >
+                Excluir coluna
+              </button>
+            </div>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </>
   );
 }
 
